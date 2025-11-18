@@ -1,0 +1,11 @@
+# Ignorar entorno virtual local
+.venv/
+
+# Ignorar cachés de Python
+__pycache__/
+
+# Ignorar archivos generados en data/
+data/*.png
+data/*.txt
+
+data/.gitkeep

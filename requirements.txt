@@ -1,0 +1,4 @@
+# requirements.txt
+# Lista de dependencias necesarias para el proyecto.
+requests
+matplotlib
