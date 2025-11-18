@@ -57,11 +57,34 @@ def generar_grafico_tasas(tasas, carpeta="data"):
     except Exception as e:
         print(f'Error al guardar el gráfico: {e}')
 
+
+def guardar_tasas_en_archivo(tasas, carpeta="data"):
+    """
+    Guarda las tasas en un archivo de texto con la fecha actual en la carpeta indicada.
+    El archivo se llama tc_YYYY-MM-DD.txt
+    Maneja errores de escritura.
+    """
+    fecha_actual = datetime.now().strftime("%Y-%m-%d")
+    hora_actual = datetime.now().strftime("%H:%M:%S")
+    nombre_archivo = f"tc_{fecha_actual}.txt"
+    ruta_archivo = os.path.join(carpeta, nombre_archivo)
+    try:
+        with open(ruta_archivo, "w", encoding="utf-8") as f:
+            f.write(f"Fecha: {fecha_actual} Hora: {hora_actual}\n")
+            f.write(f"Dólar (USD): {tasas['USD']} CLP\n")
+            f.write(f"Euro (EUR): {tasas['EUR']} CLP\n")
+        print(f"Archivo guardado correctamente en {ruta_archivo}")
+    except Exception as e:
+        print(f"Error al guardar el archivo: {e}")
+
+
 if __name__ == "__main__":
     # Obtener tasas reales
     tasas = obtener_tasas_reales()
     if tasas:
         # Generar gráfico
         generar_grafico_tasas(tasas)
+        # Guardar en archivo
+        guardar_tasas_en_archivo(tasas)
     else:
         print("No se pudieron obtener las tasas reales.")
